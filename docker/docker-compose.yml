@@ -1,0 +1,178 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: digital-banking-postgres
+    environment:
+      POSTGRES_DB: digital_banking
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Hda2004@
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - banking-network
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: digital-banking-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - banking-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: digital-banking-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - banking-network
+
+  auth-service:
+    build: ../backend/auth-service
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+    networks:
+      - banking-network
+
+  user-service:
+    build: ../backend/user-service
+    container_name: user-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+    networks:
+      - banking-network
+
+  account-service:
+    build: ../backend/account-service
+    container_name: account-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+    networks:
+      - banking-network
+
+  transaction-service:
+    build: ../backend/transaction-service
+    container_name: transaction-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      - postgres
+      - kafka
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    networks:
+      - banking-network
+
+  loan-service:
+    build: ../backend/loan-service
+    container_name: loan-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+    networks:
+      - banking-network
+
+  payment-service:
+    build: ../backend/payment-service
+    container_name: payment-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/digital_banking
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Hda2004@
+      JWT_SECRET: digitalbanking2024supersecretkey1234567890abcdef
+    networks:
+      - banking-network
+
+  notification-service:
+    build: ../backend/notification-service
+    container_name: notification-service
+    ports:
+      - "8087:8087"
+    depends_on:
+      - kafka
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    networks:
+      - banking-network
+  
+  frontend:
+    build: ../frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    networks:
+      - banking-network
+      
+  api-gateway:
+    build: ../backend/api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+      - user-service
+      - account-service
+      - transaction-service
+      - loan-service
+      - payment-service
+      - notification-service
+    networks:
+      - banking-network
+networks:
+  banking-network:
+    driver: bridge
+
+volumes:
+  postgres-data:

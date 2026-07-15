@@ -1,0 +1,250 @@
+.hero{
+
+height:400px;
+background:white;
+padding:100px;
+text-align:center;
+
+}
+
+
+.hero h1{
+
+font-size:45px;
+color:#7a0045;
+
+}
+
+
+.hero button{
+
+margin:15px;
+padding:15px 30px;
+background:#7a0045;
+color:white;
+border:none;
+border-radius:25px;
+
+}
+
+
+.layout{
+
+display:flex;
+
+}
+
+
+.content{
+
+padding:40px;
+width:100%;
+
+}
+
+
+.cards{
+
+display:flex;
+gap:25px;
+
+}
+
+
+.card{
+
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+
+/* Account Card */
+
+.account-card{
+
+background:linear-gradient(
+135deg,
+#7a0045,
+#b0006d
+);
+
+color:white;
+
+padding:30px;
+
+border-radius:20px;
+
+width:350px;
+
+}
+
+
+
+.account-card button{
+
+margin-top:20px;
+
+background:white;
+
+color:#7a0045;
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:20px;
+
+}
+
+
+
+/* Quick Actions */
+
+.quick-container{
+
+background:white;
+
+padding:25px;
+
+margin-top:25px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+.quick-buttons{
+
+display:flex;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+
+.quick-buttons button{
+
+background:#7a0045;
+
+color:white;
+
+border:none;
+
+padding:15px 20px;
+
+border-radius:20px;
+
+}
+
+
+
+/* Transactions */
+
+.transaction-box{
+
+background:white;
+
+padding:25px;
+
+margin-top:25px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+.transaction-box table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+
+.transaction-box td,
+.transaction-box th{
+
+padding:15px;
+
+border-bottom:1px solid #ddd;
+
+text-align:left;
+
+}
+
+
+
+/* Forms */
+
+.form-box{
+
+width:400px;
+
+margin:80px auto;
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+.form-box input{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+}
+/* Services Section */
+
+
+.services-box{
+  background:white;
+  padding:30px;
+  margin-top:30px;
+  border-radius:20px;
+  box-shadow:0 5px 15px #ddd;
+}
+
+.service-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:20px;
+}
+
+.service-card{
+  background:#f5f6fa;
+  padding:20px;
+  border-radius:15px;
+  border:1px solid #ddd;
+}
+
+
+.service-card:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 8px 20px #ccc;
+
+}
